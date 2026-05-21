@@ -7,17 +7,14 @@ dummy:
 
 OBJS = \
 	mp_nssl.o    \
-	nssl_reflectivity_module.o \
 	module_mp_nssl_2mom.o
 
 microphysics: $(OBJS)
 	ar -ru ./../../libphys.a $(OBJS)
 
 # DEPENDENCIES:
-nssl_reflectivity_module.o: nssl_reflectivity_module.F90
 
-module_mp_nssl_2mom.o: \
-	nssl_reflectivity_module.o
+module_mp_nssl_2mom.o:
 
 mp_nssl.o: \
 	module_mp_nssl_2mom.o
